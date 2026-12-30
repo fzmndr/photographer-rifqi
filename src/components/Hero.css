@@ -1,0 +1,556 @@
+/* ===========================================================
+   HERO SECTION BASE
+=========================================================== */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height:min(880px,88vh);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #090909;
+    padding:110px 50px 90px;
+}
+
+/* ===========================================================
+   BACKGROUND IMAGE (Framer Motion Target)
+=========================================================== */
+.hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+    will-change:transform;
+    transform-origin:center;
+}
+
+/* ===========================================================
+   DARK OVERLAY
+=========================================================== */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        90deg,
+        rgba(8,8,8,.82) 0%,
+        rgba(8,8,8,.58) 45%,
+        rgba(8,8,8,.18) 100%
+    );
+}
+
+/* ===========================================================
+   HERO CONTAINER (GRID)
+=========================================================== */
+.hero-container{
+    position:relative;
+    z-index:5;
+    width:100%;
+    max-width:1280px;
+    margin:0 auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+}
+
+/* ===========================================================
+   LEFT SIDE (TEXT & CTA)
+=========================================================== */
+.hero-left{
+    width:100%;
+    max-width:620px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    padding-bottom:70px;
+}
+
+.hero-description{
+    margin-top:28px;
+    max-width:520px;
+
+    color:rgba(255,255,255,.82);
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    font-weight:400;
+
+    letter-spacing:.01em;
+}
+
+.hero-eyebrow {
+    margin: 0 0 22px;
+    color: rgba(255,255,255,.82);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin: 0;
+    color: #ffffff;
+    font-size:clamp(68px,7vw,100px);
+    font-weight: 900;
+    line-height:.95;
+    letter-spacing: -.06em;
+    text-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+.hero-title span {
+    display: inline;
+}
+
+/* ===========================================================
+   CTA BUTTON
+=========================================================== */
+.hero-button {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top:40px;
+    padding: 16px 34px;
+    border-radius: 999px;
+    background: #ff5a1f;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 18px 45px rgba(255,90,31,.28);
+}
+
+.hero-button svg {
+    transition: transform .35s ease;
+}
+
+.hero-button:hover svg {
+    transform: translateX(6px);
+}
+
+.hero-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.28),
+        transparent
+    );
+    transition: left .8s ease;
+}
+
+.hero-button:hover::before {
+    left: 120%;
+}
+
+/* ===========================================================
+   DESKTOP ABSOLUTE NAVIGATION & PROGRESS INDICATOR
+=========================================================== */
+.hero-progress {
+    position: absolute;
+    left: 50%;
+    bottom:80px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 20;
+}
+
+.hero-progress button {
+    width: 34px;
+    height: 4px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255,255,255,.25);
+    cursor: pointer;
+    transition: width .35s ease, background .35s ease, transform .35s ease;
+}
+
+.hero-progress button:hover {
+    background: rgba(255,255,255,.55);
+    transform: scaleX(1.15);
+}
+
+.hero-progress button.active {
+    width: 90px;
+    background: #ff5a1f;
+}
+
+.hero-navigation {
+    position: absolute;
+    left: 50%;
+    bottom:18px;
+    transform: translateX(-47%);
+    width: 100%;
+    max-width: 1320px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    z-index: 20;
+}
+
+.hero-navigation button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;      
+    padding: 8px 12px; 
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    opacity: .45;
+    transition: opacity .35s ease, transform .35s ease, color .35s ease;
+}
+
+.hero-navigation button:hover {
+    opacity: 1;
+    transform: translateY(-4px);
+}
+
+.hero-navigation button.active {
+    opacity: 1;
+}
+
+.hero-navigation button.active::before {
+    content: "";
+    position: absolute;
+    top: -26px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    border-radius: 999px;
+    background: #ff5a1f;
+}
+
+.hero-nav-number {
+    color: #ff6b37;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.hero-nav-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* ===========================================================
+   ACCESSIBILITY & PERFORMANCE
+=========================================================== */
+.hero-navigation button:focus-visible,
+.hero-progress button:focus-visible,
+.hero-button:focus-visible {
+    outline: 2px solid #ff5a1f;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+.hero-button,
+.hero-card,
+.hero-navigation button,
+.hero-progress button {
+    will-change: transform;
+}
+
+/* ===========================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+=========================================================== */
+
+/* --- LAPTOP (1200px) --- */
+@media (max-width: 1200px) {
+    .hero {
+        padding:95px 40px 90px;
+    }
+
+    .hero-container {
+        display:flex;
+        gap: 60px;
+    }
+
+    .hero-title {
+        font-size: clamp(58px, 7vw, 86px);
+    }
+
+    .hero-card {
+        max-width: 380px;
+        padding: 34px;
+    }
+
+    .hero-navigation, 
+    .hero-progress {
+        max-width: calc(100% - 80px);
+    }
+}
+
+/* --- TABLET (992px) --- */
+@media (max-width: 992px) {
+    .hero{
+
+        min-height:auto;
+
+        padding:80px 32px 40px;
+
+        display:flex;
+
+        justify-content:flex-start;
+
+        align-items:flex-start;
+
+    }
+
+    .hero-container{
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+        gap:32px;
+
+    }
+
+    .hero-left{
+
+        width:100%;
+
+        max-width:100%;
+
+        align-items:flex-start;
+
+        text-align:left;
+
+    }
+
+    .hero-title {
+        font-size: clamp(48px, 8vw, 68px);
+    }
+
+    /* Memutus absolute position agar elemen JSX di luar kontainer mengalir ke bawah alami */
+    .hero-progress{
+        position: static;
+        transform: none;
+        margin: 18px auto;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-navigation{
+
+        position:static;
+
+        transform:none;
+
+        width:100%;
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:12px;
+
+        margin-top:20px;
+
+    }
+
+    .hero-navigation button {
+        width:100%;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .06);
+        backdrop-filter:blur(16px);
+        border: 1px solid rgba(255, 255, 255, .08);
+        opacity: 1;
+    }
+
+    .hero-navigation button.active::before {
+        display: none;
+    }
+
+    .hero-navigation button.active {
+        border-color: #ff5a1f;
+        background: rgba(255, 90, 31, 0.06);
+    }
+}
+
+/* --- MOBILE (768px) --- */
+@media (max-width: 768px) {
+    .hero {
+        min-height:100svh;
+        padding:76px 24px 34px;
+        gap: 32px;
+    }
+
+    .hero-container {
+        gap: 32px;
+    }
+
+    .hero-left {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .hero-eyebrow {
+        font-size: 15px;
+        margin-bottom: 14px;
+    }
+
+    .hero-title{
+
+        font-size:clamp(38px,10vw,48px);
+
+        line-height:1;
+
+        letter-spacing:-0.03em;
+
+    }
+
+    .hero-title span {
+        display: block; /* Memaksa kata 'grapher' patah ke bawah */
+    }
+
+    .hero-button {
+        width:100%;
+        max-width:340px;
+        justify-content:center;
+        margin-top: 28px;
+    }
+
+    .hero-progress{
+
+        width:100%;
+        display:flex;
+        justify-content:center;
+        margin:18px auto;
+        position:static;
+        transform:none;
+
+    }
+
+    /* Mengubah grid menjadi 1 kolom penuh agar teks navigasi tidak saling menjepit */
+    .hero-navigation {
+        gap: 12px;
+        width:100%;
+        display:flex;
+        flex-direction:column;
+    }
+
+    .hero-navigation button {
+        padding: 14px 18px;
+        border-radius: 14px;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        min-height:72px;
+    }
+}
+
+/* --- SMALL MOBILE (480px & Di bawahnya) --- */
+@media (max-width: 480px) {
+    .hero {
+        min-height:100svh;
+        padding:72px 16px 28px;
+    }
+
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .hero-card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .hero-card-title {
+        font-size: 22px;
+        margin: 14px 0 10px;
+    }
+
+    .hero-card-description {
+        font-size: 13px;
+    }
+}
+@media (max-width:768px){
+
+.hero-container{
+    display:flex !important;
+    flex-direction:column !important;
+}
+
+.hero-navigation{
+    position:relative !important;
+    left:auto !important;
+    bottom:auto !important;
+    transform:none !important;
+
+    width:100% !important;
+    display:flex !important;
+    flex-direction:column !important;
+
+    margin-top:24px;
+}
+
+}
+@media (max-width:768px){
+
+.hero{
+
+    display:block !important;
+
+    min-height:auto !important;
+
+}
+
+.hero-container{
+
+    display:flex !important;
+
+    flex-direction:column !important;
+
+}
+
+.hero-navigation{
+
+    width:100% !important;
+
+    margin-top:16px;
+
+}
+
+.hero-navigation button{
+
+    width:100% !important;
+
+}
+
+}
